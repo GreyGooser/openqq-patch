@@ -1,0 +1,17 @@
+{
+  "name": "openqq",
+  "version": "0.2.1",
+  "description": "OneBot v11 bridge for Windows & Linux QQ NT with a C++ native bootstrap",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "init": "node src/main.mjs init",
+    "doctor": "node src/main.mjs doctor",
+    "start": "node src/main.mjs start",
+    "webui": "node src/main.mjs webui"
+  }
+}
