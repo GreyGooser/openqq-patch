@@ -1,0 +1,37 @@
+name: ci
+
+# 这个仓库的改动都打在压缩产物 src/main.mjs 上，
+# 手工 patch 很容易出现括号不配对的低级错误，所以至少跑一遍语法检查。
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # 入口是 ESM（.mjs），node --check 会按模块解析
+      - name: 检查 src/main.mjs 语法
+        run: node --check src/main.mjs
+
+      # 补丁脚本与原生桥接是 CommonJS
+      - name: 检查 _patch_thumb.cjs 语法
+        run: node --check _patch_thumb.cjs
+
+      - name: 检查 native/session.cjs 语法
+        run: node --check native/session.cjs
+
+      # 配置模板是给人复制改的，JSON 坏了会很难排查
+      - name: 校验配置模板是合法 JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('config/openqq.example.json','utf8')); console.log('valid json')"
